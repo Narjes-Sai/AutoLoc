@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/affectations/reservations/1/client?nom=Ben&prenom=Ali"
+method: PUT
+queryParams:
+  nom: Ben
+  prenom: Ali
+order: 1000

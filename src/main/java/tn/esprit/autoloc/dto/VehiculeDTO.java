@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.StatutVehicule;
 
-public record VehiculeResponseDTO(
+public record VehiculeDTO(
         Long idVehicule,
         String immatriculation,
         String marque,

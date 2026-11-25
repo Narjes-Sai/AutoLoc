@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Contrat;
 import tn.esprit.autoloc.dto.ContratRequestDTO;
-import tn.esprit.autoloc.dto.ContratResponseDTO;
+import tn.esprit.autoloc.dto.ContratDTO;
 
 @Component
 @RequiredArgsConstructor
@@ -24,8 +24,8 @@ public class ContratMapper {
         c.setValide(dto.valide());
     }
 
-    public ContratResponseDTO toResponse(Contrat c) {
-        return new ContratResponseDTO(
+    public ContratDTO toResponse(Contrat c) {
+        return new ContratDTO(
                 c.getIdContrat(),
                 c.getDateSignature(),
                 c.getMontantTotal(),

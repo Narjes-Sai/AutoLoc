@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.VehiculeRequestDTO;
-import tn.esprit.autoloc.dto.VehiculeResponseDTO;
+import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
 import tn.esprit.autoloc.mapper.VehiculeMapper;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
@@ -18,26 +18,26 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final VehiculeMapper vehiculeMapper;
 
     @Override
-    public VehiculeResponseDTO create(VehiculeRequestDTO dto) {
+    public VehiculeDTO create(VehiculeRequestDTO dto) {
         Vehicule vehicule = vehiculeMapper.toEntity(dto);
         verifierRegles(vehicule);
         return vehiculeMapper.toResponse(vehiculeRepository.save(vehicule));
     }
 
     @Override
-    public VehiculeResponseDTO findById(Long id) {
+    public VehiculeDTO findById(Long id) {
         return vehiculeMapper.toResponse(trouver(id));
     }
 
     @Override
-    public List<VehiculeResponseDTO> findAll() {
+    public List<VehiculeDTO> findAll() {
         return vehiculeRepository.findAll().stream()
                 .map(vehiculeMapper::toResponse)
                 .toList();
     }
 
     @Override
-    public VehiculeResponseDTO update(Long id, VehiculeRequestDTO dto) {
+    public VehiculeDTO update(Long id, VehiculeRequestDTO dto) {
         Vehicule existant = trouver(id);
         vehiculeMapper.updateEntity(existant, dto);
         verifierRegles(existant);

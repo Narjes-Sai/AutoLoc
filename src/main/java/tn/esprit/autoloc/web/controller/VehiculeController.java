@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import tn.esprit.autoloc.dto.VehiculeRequestDTO;
-import tn.esprit.autoloc.dto.VehiculeResponseDTO;
+import tn.esprit.autoloc.dto.VehiculeDTO;
 import tn.esprit.autoloc.service.IVehiculeService;
 
 @RestController
@@ -32,7 +32,7 @@ public class VehiculeController {
     @Operation(summary = "Lister les véhicules")
     @ApiResponse(responseCode = "200", description = "Liste des véhicules")
     @GetMapping
-    public List<VehiculeResponseDTO> findAll() {
+    public List<VehiculeDTO> findAll() {
         return vehiculeService.findAll();
     }
 
@@ -41,7 +41,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "200", description = "Véhicule trouvé"),
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @GetMapping("/{id}")
-    public VehiculeResponseDTO findById(@PathVariable Long id) {
+    public VehiculeDTO findById(@PathVariable Long id) {
         return vehiculeService.findById(id);
     }
 
@@ -51,7 +51,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides")})
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public VehiculeResponseDTO create(@Valid @RequestBody VehiculeRequestDTO dto) {
+    public VehiculeDTO create(@Valid @RequestBody VehiculeRequestDTO dto) {
         return vehiculeService.create(dto);
     }
 
@@ -61,7 +61,7 @@ public class VehiculeController {
             @ApiResponse(responseCode = "400", description = "Données invalides"),
             @ApiResponse(responseCode = "404", description = "Véhicule introuvable")})
     @PutMapping("/{id}")
-    public VehiculeResponseDTO update(@PathVariable Long id, @Valid @RequestBody VehiculeRequestDTO dto) {
+    public VehiculeDTO update(@PathVariable Long id, @Valid @RequestBody VehiculeRequestDTO dto) {
         return vehiculeService.update(id, dto);
     }
 

@@ -1,0 +1,7 @@
+$kind: http-request
+url: "{{baseUrl}}/api/affectations/maintenances?description=Vidange&immatriculation=123TUN4567"
+method: POST
+queryParams:
+  description: Vidange
+  immatriculation: 123TUN4567
+order: 3000

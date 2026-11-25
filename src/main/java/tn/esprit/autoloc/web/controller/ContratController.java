@@ -8,7 +8,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.dto.ContratRequestDTO;
-import tn.esprit.autoloc.dto.ContratResponseDTO;
+import tn.esprit.autoloc.dto.ContratDTO;
 import tn.esprit.autoloc.service.IContratService;
 
 @RestController
@@ -21,26 +21,26 @@ public class ContratController {
 
     @Operation(summary = "Lister les contrats")
     @GetMapping
-    public List<ContratResponseDTO> findAll() {
+    public List<ContratDTO> findAll() {
         return contratService.findAll();
     }
 
     @Operation(summary = "Consulter un contrat")
     @GetMapping("/{id}")
-    public ContratResponseDTO findById(@PathVariable Long id) {
+    public ContratDTO findById(@PathVariable Long id) {
         return contratService.findById(id);
     }
 
     @Operation(summary = "Créer un contrat")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public ContratResponseDTO create(@Valid @RequestBody ContratRequestDTO dto) {
+    public ContratDTO create(@Valid @RequestBody ContratRequestDTO dto) {
         return contratService.create(dto);
     }
 
     @Operation(summary = "Modifier un contrat")
     @PutMapping("/{id}")
-    public ContratResponseDTO update(@PathVariable Long id, @Valid @RequestBody ContratRequestDTO dto) {
+    public ContratDTO update(@PathVariable Long id, @Valid @RequestBody ContratRequestDTO dto) {
         return contratService.update(id, dto);
     }
 

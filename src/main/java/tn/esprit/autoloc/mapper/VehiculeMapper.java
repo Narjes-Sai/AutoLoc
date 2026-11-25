@@ -3,7 +3,7 @@ package tn.esprit.autoloc.mapper;
 import org.springframework.stereotype.Component;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.VehiculeRequestDTO;
-import tn.esprit.autoloc.dto.VehiculeResponseDTO;
+import tn.esprit.autoloc.dto.VehiculeDTO;
 
 @Component
 public class VehiculeMapper {
@@ -23,8 +23,8 @@ public class VehiculeMapper {
         v.setStatut(dto.statut());
     }
 
-    public VehiculeResponseDTO toResponse(Vehicule v) {
-        return new VehiculeResponseDTO(
+    public VehiculeDTO toResponse(Vehicule v) {
+        return new VehiculeDTO(
                 v.getIdVehicule(),
                 v.getImmatriculation(),
                 v.getMarque(),

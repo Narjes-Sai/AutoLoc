@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{baseUrl}}/api/affectations/vehicules/1/equipements/1"
+method: PUT
+order: 2000

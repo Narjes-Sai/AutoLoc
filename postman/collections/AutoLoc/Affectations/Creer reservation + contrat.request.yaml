@@ -1,0 +1,14 @@
+﻿$kind: http-request
+url: '{{baseUrl}}/api/affectations/reservations-avec-contrat'
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "dateDebut": "2026-12-15",
+      "dateFin": "2026-12-20",
+      "idClient": 1,
+      "idVehicule": 1,
+      "dateSignature": "2026-11-25"
+    }
+order: 5000

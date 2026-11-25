@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{baseUrl}}/api/affectations/contrats?dateSignature=2026-11-25&dateDebut=2026-12-01&dateFin=2026-12-10"
+method: POST
+queryParams:
+  dateSignature: 2026-11-25
+  dateDebut: 2026-12-01
+  dateFin: 2026-12-10
+order: 4000

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -45,6 +46,12 @@ public class AgenceServiceImpl implements IAgenceService {
             throw new ResourceNotFoundException("Agence", id);
         }
         agenceRepository.deleteById(id);
+    }
+
+    @Override
+    public List<AgenceResponseDTO> findByContratMontantGreaterThan(BigDecimal montant) {
+        return agenceRepository.findDistinctByVehiculesReservationsContratMontantTotalGreaterThan(montant)
+                .stream().map(agenceMapper::toResponse).toList();
     }
 
     private Agence trouver(Long id) {

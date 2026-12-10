@@ -3,6 +3,7 @@ package tn.esprit.autoloc.web.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -49,5 +50,11 @@ public class AgenceController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteById(@PathVariable Long id) {
         agenceService.deleteById(id);
+    }
+
+    @Operation(summary = "Agences ayant un contrat dont le montant dépasse un seuil")
+    @GetMapping("/contrats/montant")
+    public List<AgenceResponseDTO> findByContratMontant(@RequestParam BigDecimal montant) {
+        return agenceService.findByContratMontantGreaterThan(montant);
     }
 }

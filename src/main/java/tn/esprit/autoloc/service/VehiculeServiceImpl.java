@@ -1,8 +1,11 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.CategorieVehicule;
+import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.dto.VehiculeRequestDTO;
 import tn.esprit.autoloc.dto.VehiculeDTO;
@@ -50,6 +53,17 @@ public class VehiculeServiceImpl implements IVehiculeService {
             throw new ResourceNotFoundException("Vehicule", id);
         }
         vehiculeRepository.deleteById(id);
+    }
+
+    @Override
+    public List<VehiculeDTO> findAvailable(String ville, CategorieVehicule categorie,
+                                           LocalDate dateDebut, LocalDate dateFin) {
+        if (dateFin.isBefore(dateDebut)) {
+            throw new IllegalArgumentException("La date de fin ne peut pas précéder la date de début");
+        }
+        return vehiculeRepository.findAvailableForPeriod(ville, categorie, dateDebut, dateFin,
+                        StatutVehicule.DISPONIBLE)
+                .stream().map(vehiculeMapper::toResponse).toList();
     }
 
     private Vehicule trouver(Long id) {

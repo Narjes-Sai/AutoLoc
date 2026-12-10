@@ -1,14 +1,18 @@
 package tn.esprit.autoloc.service;
 
+import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.dto.ClientResponseDTO;
 import tn.esprit.autoloc.dto.ReservationRequestDTO;
 import tn.esprit.autoloc.dto.ReservationResponseDTO;
 import tn.esprit.autoloc.exception.ResourceNotFoundException;
+import tn.esprit.autoloc.mapper.ClientMapper;
 import tn.esprit.autoloc.mapper.ReservationMapper;
 import tn.esprit.autoloc.repository.IClientRepository;
 import tn.esprit.autoloc.repository.IReservationRepository;
@@ -22,6 +26,7 @@ public class ReservationServiceImpl implements IReservationService {
     private final IClientRepository clientRepository;
     private final IVehiculeRepository vehiculeRepository;
     private final ReservationMapper reservationMapper;
+    private final ClientMapper clientMapper;
 
     @Override
     public ReservationResponseDTO create(ReservationRequestDTO dto) {
@@ -58,6 +63,20 @@ public class ReservationServiceImpl implements IReservationService {
             throw new ResourceNotFoundException("Reservation", id);
         }
         reservationRepository.deleteById(id);
+    }
+
+    @Override
+    public List<ReservationResponseDTO> findByClientAndVehicleBetweenDates(Long idClient, Long idVehicule,
+                                                                          LocalDate dateDebut, LocalDate dateFin) {
+        return reservationRepository.findByClientIdClientAndVehiculeIdVehiculeAndDateFinBetweenOrderByDateFinDesc(
+                        idClient, idVehicule, dateDebut, dateFin)
+                .stream().map(reservationMapper::toResponse).toList();
+    }
+
+    @Override
+    public List<ClientResponseDTO> findTop5Clients() {
+        return reservationRepository.findTop5ClientsByReservationCount(PageRequest.of(0, 5))
+                .stream().map(clientMapper::toResponse).toList();
     }
 
     private Reservation trouver(Long id) {
